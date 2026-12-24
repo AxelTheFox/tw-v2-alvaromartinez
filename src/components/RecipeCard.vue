@@ -1,11 +1,15 @@
 <script setup>
-defineProps({ recipe: { type: Object, required: true } })
-const emit = defineEmits(['select'])
+defineProps({ recipe: { type: Object, required: true }, isFavorite: { type: Boolean, default: false} })
+const emit = defineEmits(['select', 'toggle-favorite'])
 </script>
 
 <template>
     <article class="group bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
         <div class="relative overflow-hidden h-56">
+            <button @click="emit('toggle-favorite', recipe.id)"
+            class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm w-10 h-10 rounded-full flex items-center justify-center text-2xl shadow-sm hover:scale-110
+            transition-transform" :class="isFavorite ? 'text-red-500' : 'text-stone-400'" :aria-label="isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+            :aria-pressed="isFavorite">{{ isFavorite ? '♥' : '♡' }}</button>
             <img :src="recipe.image" :alt="recipe.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-full">{{ recipe.category }}</span>
         </div>

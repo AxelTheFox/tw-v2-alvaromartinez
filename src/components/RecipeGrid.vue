@@ -1,8 +1,8 @@
 <script setup>
 import RecipeCard from './RecipeCard.vue'
 
-defineProps({ recipes: { type: Array, required: true } })
-const emit = defineEmits(['select'])
+defineProps({ recipes: { type: Array, required: true }, isFavorite: { type:Function, required: true } })
+const emit = defineEmits(['select', 'toggle-favorite'])
 </script>
 
 <template>
@@ -12,7 +12,8 @@ const emit = defineEmits(['select'])
             <span class="text-sm text-stone-500">{{ recipes.length }} recetas</span>
         </div>
         <div v-if="recipes.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <RecipeCard v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" @select="emit('select', $event)"/>
+            <RecipeCard v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" :is-favorite="isFavorite(recipe.id)" @select="emit('select', $event)"
+            @toggle-favorite="emit('toggle-favorite', $event)" />
         </div>
         <div v-else class="bg-white border border-stone-200 rounded-2xl p-12 text-center">
             <div class="text-5xl mb-4">🍽️</div>

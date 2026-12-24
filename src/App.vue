@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import Header from './components/Header.vue'
 import RecipeGrid from './components/RecipeGrid.vue'
 import SearchBar from './components/SearchBar.vue'
@@ -10,6 +10,24 @@ import recipes from './data/recipes.json'
 const searchQuery = ref("")
 const selectedCategory = ref("Todas")
 const selectedDifficulty = ref("Todas")
+const showFavorites = ref(false)
+
+function loadFavorites() {
+  try {
+    const savedFavorites = localStorage.getItem('favoriteRecipes')
+    return savedFavorites ? JSON.parse(savedFavorites) : []
+  } catch {
+    return []
+  }
+}
+
+const favoriteIds = ref(loadFavorites())
+watch(favoriteIds, (newFavorites) => localStorage.setItem('favoriteRecipes', JSON.stringify(newFavorites)), { deep: true })
+function isFavorite(recipeId) { return favoriteIds.value.includes(recipeId) }
+function toggleFavorite(recipeId) {
+  if (isFavorite(recipeId)) favoriteIds.value = favoriteIds.value.filter(id => id !== recipeId)
+  else favoriteIds.value.push(recipeId)
+}
 
 const categories = [...new Set(recipes.map(recipe => recipe.category))]
 const filteredRecipes = computed(() => {
@@ -18,7 +36,8 @@ const filteredRecipes = computed(() => {
     const matchesSearch = recipe.name.toLowerCase().includes(search) || recipe.ingredients.some(ingredient => ingredient.name.toLowerCase().includes(search))
     const matchesCategory = selectedCategory.value === 'Todas' || recipe.category === selectedCategory.value
     const matchesDifficulty = selectedDifficulty.value === 'Todas' || recipe.difficulty === selectedDifficulty.value
-    return matchesSearch && matchesCategory && matchesDifficulty
+    const matchesFavorite = !showFavorites.value || favoriteIds.value.includes(recipe.id)
+    return matchesSearch && matchesCategory && matchesDifficulty && matchesFavorite
   })
 })
 
@@ -46,12 +65,18 @@ function selectRecipe(recipe) { console.log("Receta seleccionada:", recipe.name)
           <DifficultyFilter v-model="selectedDifficulty" />
         </div>
         <div class="flex justify-end mt-5">
-          <button @click="searchQuery = ''; selectedCategory = 'Todas'; selectedDifficulty = 'Todas'" 
-          class="text-sm font-semibold text-orange-600 hover:text-orange-800 transition-colors">
-          Limpiar filtros</button>
+          <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-5 border-t border-stone-100">
+            <button @click="showFavorites = !showFavorites" class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all" :class="showFavorites? 'bg-red-500 text-white'
+              : 'bg-white border border-stone-200 text-stone-600 hover:border-red-400 hover:text-red-500'">{{ showFavorites ? '♥ Ver todas las recetas' : '♡ Ver solo favoritas' }}
+            </button>
+            <span class="text-sm text-stone-500">{{ favoriteIds.length }} recetas favoritas</span>
+            <button @click="searchQuery = ''; selectedCategory = 'Todas'; selectedDifficulty = 'Todas'" 
+            class="text-sm font-semibold text-orange-600 hover:text-orange-800 transition-colors">
+            Limpiar filtros</button>
+          </div>
         </div>
       </section>
-      <RecipeGrid :recipes="filteredRecipes" @select="selectRecipe" />
+      <RecipeGrid :recipes="filteredRecipes" :is-favorite="isFavorite" @select="selectRecipe" @toggle-favorite="toggleFavorite" />
     </main>
   </div>
 </template>
