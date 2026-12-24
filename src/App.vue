@@ -6,6 +6,7 @@ import SearchBar from './components/SearchBar.vue'
 import CategoryFilter from './components/CategoryFilter.vue'
 import DifficultyFilter from './components/DifficultyFilter.vue'
 import RecipeModal from './components/RecipeModal.vue'
+import ShoppingList from './components/ShoppingList.vue'
 
 import recipes from './data/recipes.json'
 const searchQuery = ref("")
@@ -13,6 +14,7 @@ const selectedCategory = ref("Todas")
 const selectedDifficulty = ref("Todas")
 const showFavorites = ref(false)
 const selectedRecipe = ref(null)
+const showShoppingList = ref(false)
 
 function loadFavorites() {
   try {
@@ -43,6 +45,8 @@ const filteredRecipes = computed(() => {
   })
 })
 
+const favoriteRecipes = computed(() => { return recipes.filter(recipe => favoriteIds.value.includes(recipe.id)) })
+
 function selectRecipe(recipe) { selectedRecipe.value = recipe }
 function closeRecipeModal() { selectedRecipe.value = null }
 
@@ -72,6 +76,9 @@ function closeRecipeModal() { selectedRecipe.value = null }
             <button @click="showFavorites = !showFavorites" class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all" :class="showFavorites? 'bg-red-500 text-white'
               : 'bg-white border border-stone-200 text-stone-600 hover:border-red-400 hover:text-red-500'">{{ showFavorites ? '♥ Ver todas las recetas' : '♡ Ver solo favoritas' }}
             </button>
+            <button @click="showShoppingList = !showShoppingList" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-orange-600 text-white hover:bg-orange-700 transition-colors">
+              🛒 {{ showShoppingList ? 'Ocultar lista' : 'Lista de la compra' }}
+            </button>
             <span class="text-sm text-stone-500">{{ favoriteIds.length }} recetas favoritas</span>
             <button @click="searchQuery = ''; selectedCategory = 'Todas'; selectedDifficulty = 'Todas'" 
             class="text-sm font-semibold text-orange-600 hover:text-orange-800 transition-colors">
@@ -81,6 +88,9 @@ function closeRecipeModal() { selectedRecipe.value = null }
       </section>
       <RecipeGrid :recipes="filteredRecipes" :is-favorite="isFavorite" @select="selectRecipe" @toggle-favorite="toggleFavorite" />
       <RecipeModal :show="selectedRecipe !== null" :recipe="selectedRecipe" @close="closeRecipeModal" />
+      <section v-if="showShoppingList" class="mt-10">
+        <ShoppingList v-if="showShoppingList" :recipes="favoriteRecipes" @close="showShoppingList = false" />
+      </section>
     </main>
   </div>
 </template>
