@@ -1,0 +1,295 @@
+[
+    {
+        "id": 1,
+        "name": "Espaguetis a la carbonara",
+        "image": "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800",
+        "category": "Pasta",
+        "time": 25,
+        "difficulty": "Fácil",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Espaguetis", "quantity": 200, "unit": "g" },
+            { "name": "Bacon", "quantity": 100, "unit": "g" },
+            { "name": "Huevos", "quantity": 2, "unit": "ud" },
+            { "name": "Queso parmesano", "quantity": 50, "unit": "g" },
+            { "name": "Pimienta negra", "quantity": 2, "unit": "g" }
+        ],
+        "steps": [
+            "Cuece los espaguetis en agua con sal.",
+            "Dora el bacon en una sartén.",
+            "Mezcla los huevos con el parmesano y la pimienta.",
+            "Incorpora la pasta escurrida y mezcla fuera del fuego con la salsa.",
+            "Sirve inmediatamente."
+        ]
+    },
+    {
+        "id": 2,
+        "name": "Lasaña de carne",
+        "image": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=800",
+        "category": "Pasta",
+        "time": 60,
+        "difficulty": "Media",
+        "servings": 4,
+        "ingredients": [
+            { "name": "Placas de lasaña", "quantity": 12, "unit": "ud" },
+            { "name": "Carne picada", "quantity": 500, "unit": "g" },
+            { "name": "Tomate triturado", "quantity": 400, "unit": "g" },
+            { "name": "Bechamel", "quantity": 300, "unit": "ml" },
+            { "name": "Queso rallado", "quantity": 100, "unit": "g" },
+            { "name": "Cebolla", "quantity": 1, "unit": "ud" }
+        ],
+        "steps": [
+            "Pica la cebolla y sofríela.",
+            "Añade la carne picada y cocina hasta dorarla.",
+            "Incorpora el tomate y cocina durante 15 minutos.",
+            "Monta capas de pasta, carne y bechamel.",
+            "Añade queso rallado y hornea a 180 °C durante 25 minutos."
+        ]
+    },
+    {
+        "id": 3,
+        "name": "Ensalada mediterránea",
+        "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
+        "category": "Ensaladas",
+        "time": 15,
+        "difficulty": "Fácil",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Lechuga", "quantity": 150, "unit": "g" },
+            { "name": "Tomates cherry", "quantity": 150, "unit": "g" },
+            { "name": "Pepino", "quantity": 1, "unit": "ud" },
+            { "name": "Aceitunas", "quantity": 50, "unit": "g" },
+            { "name": "Queso feta", "quantity": 100, "unit": "g" },
+            { "name": "Aceite de oliva", "quantity": 20, "unit": "ml" }
+        ],
+        "steps": [
+            "Lava y corta la lechuga.",
+            "Parte los tomates cherry por la mitad.",
+            "Corta el pepino y el queso feta.",
+            "Mezcla todos los ingredientes en un bol.",
+            "Añade las aceitunas y aliña con aceite de oliva."
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Ensalada de aguacate y quinoa",
+        "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800",
+        "category": "Ensaladas",
+        "time": 25,
+        "difficulty": "Fácil",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Quinoa", "quantity": 120, "unit": "g" },
+            { "name": "Aguacate", "quantity": 1, "unit": "ud" },
+            { "name": "Tomate", "quantity": 1, "unit": "ud" },
+            { "name": "Pepino", "quantity": 1, "unit": "ud" },
+            { "name": "Limón", "quantity": 1, "unit": "ud" },
+            { "name": "Aceite de oliva", "quantity": 15, "unit": "ml" }
+        ],
+        "steps": [
+            "Lava la quinoa y cuécela siguiendo las instrucciones del paquete.",
+            "Deja enfriar la quinoa.",
+            "Corta el aguacate, el tomate y el pepino.",
+            "Mezcla todos los ingredientes.",
+            "Aliña con limón y aceite de oliva."
+        ]
+    },
+    {
+        "id": 5,
+        "name": "Pollo al horno con patatas",
+        "image": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800",
+        "category": "Carnes",
+        "time": 55,
+        "difficulty": "Fácil",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Muslos de pollo", "quantity": 2, "unit": "ud" },
+            { "name": "Patatas", "quantity": 400, "unit": "g" },
+            { "name": "Ajo", "quantity": 3, "unit": "dientes" },
+            { "name": "Limón", "quantity": 1, "unit": "ud" },
+            { "name": "Aceite de oliva", "quantity": 30, "unit": "ml" },
+            { "name": "Romero", "quantity": 5, "unit": "g" }
+        ],
+        "steps": [
+            "Precalienta el horno a 200 °C.",
+            "Pela y corta las patatas en rodajas.",
+            "Coloca el pollo y las patatas en una bandeja.",
+            "Añade ajo, limón, romero y aceite.",
+            "Hornea durante 45 minutos hasta que el pollo esté bien cocinado."
+        ]
+    },
+    {
+        "id": 6,
+        "name": "Albóndigas en salsa",
+        "image": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=800",
+        "category": "Carnes",
+        "time": 50,
+        "difficulty": "Media",
+        "servings": 4,
+        "ingredients": [
+            { "name": "Carne picada", "quantity": 500, "unit": "g" },
+            { "name": "Huevo", "quantity": 1, "unit": "ud" },
+            { "name": "Pan rallado", "quantity": 50, "unit": "g" },
+            { "name": "Tomate triturado", "quantity": 400, "unit": "g" },
+            { "name": "Cebolla", "quantity": 1, "unit": "ud" },
+            { "name": "Ajo", "quantity": 2, "unit": "dientes" }
+        ],
+        "steps": [
+            "Mezcla la carne con el huevo y el pan rallado.",
+            "Forma pequeñas bolas con la mezcla.",
+            "Dora las albóndigas en una sartén.",
+            "Prepara un sofrito con cebolla, ajo y tomate.",
+            "Incorpora las albóndigas y cocina durante 20 minutos."
+        ]
+    },
+    {
+        "id": 7,
+        "name": "Salmón al limón",
+        "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800",
+        "category": "Pescados",
+        "time": 25,
+        "difficulty": "Fácil",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Filetes de salmón", "quantity": 2, "unit": "ud" },
+            { "name": "Limón", "quantity": 1, "unit": "ud" },
+            { "name": "Ajo", "quantity": 2, "unit": "dientes" },
+            { "name": "Aceite de oliva", "quantity": 20, "unit": "ml" },
+            { "name": "Perejil", "quantity": 10, "unit": "g" }
+        ],
+        "steps": [
+            "Precalienta el horno a 190 °C.",
+            "Coloca los filetes de salmón en una bandeja.",
+            "Añade ajo picado, zumo de limón y aceite.",
+            "Hornea durante 15-20 minutos hasta que esté cocinado.",
+            "Decora con perejil antes de servir."
+        ]
+    },
+    {
+        "id": 8,
+        "name": "Merluza en salsa verde",
+        "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800",
+        "category": "Pescados",
+        "time": 35,
+        "difficulty": "Media",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Merluza", "quantity": 400, "unit": "g" },
+            { "name": "Ajo", "quantity": 2, "unit": "dientes" },
+            { "name": "Perejil", "quantity": 15, "unit": "g" },
+            { "name": "Caldo de pescado", "quantity": 200, "unit": "ml" },
+            { "name": "Harina", "quantity": 15, "unit": "g" },
+            { "name": "Aceite de oliva", "quantity": 20, "unit": "ml" }
+        ],
+        "steps": [
+            "Pica los ajos y sofríelos con aceite.",
+            "Añade la harina y remueve.",
+            "Incorpora el caldo de pescado poco a poco.",
+            "Añade la merluza y el perejil picado.",
+            "Cocina a fuego suave durante 10-12 minutos."
+        ]
+    },    
+    {
+        "id": 9,
+        "name": "Arroz al horno",
+        "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800",
+        "category": "Arroces",
+        "time": 70,
+        "difficulty": "Media",
+        "servings": 4,
+        "ingredients": [
+            { "name": "Arroz", "quantity": 320, "unit": "g" },
+            { "name": "Costillas de cerdo", "quantity": 300, "unit": "g" },
+            { "name": "Morcilla", "quantity": 2, "unit": "ud" },
+            { "name": "Garbanzos cocidos", "quantity": 150, "unit": "g" },
+            { "name": "Patata", "quantity": 1, "unit": "ud" },
+            { "name": "Tomate", "quantity": 1, "unit": "ud" },
+            { "name": "Caldo de cocido", "quantity": 700, "unit": "ml" },
+            { "name": "Ajo", "quantity": 1, "unit": "cabeza" },
+            { "name": "Aceite de oliva", "quantity": 30, "unit": "ml" },
+            { "name": "Azafrán", "quantity": 1, "unit": "g" }
+        ],
+        "steps": [
+            "Precalienta el horno a 200 °C.",
+            "Pela la patata, córtala en rodajas y dórala en una sartén con aceite.",
+            "Dora las costillas de cerdo y la morcilla.",
+            "En una cazuela de barro, coloca el arroz, los garbanzos, las costillas y la morcilla.",
+            "Añade las rodajas de patata, el tomate cortado por la mitad y la cabeza de ajo en el centro.",
+            "Incorpora el caldo caliente y el azafrán.",
+            "Hornea durante 35-40 minutos, hasta que el arroz haya absorbido el caldo.",
+            "Deja reposar unos minutos antes de servir."
+        ]
+    },
+    {
+        "id": 10,
+        "name": "Risotto de champiñones",
+        "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800",
+        "category": "Arroces",
+        "time": 40,
+        "difficulty": "Media",
+        "servings": 2,
+        "ingredients": [
+            { "name": "Arroz arborio", "quantity": 180, "unit": "g" },
+            { "name": "Champiñones", "quantity": 200, "unit": "g" },
+            { "name": "Cebolla", "quantity": 1, "unit": "ud" },
+            { "name": "Caldo de verduras", "quantity": 600, "unit": "ml" },
+            { "name": "Mantequilla", "quantity": 30, "unit": "g" },
+            { "name": "Queso parmesano", "quantity": 50, "unit": "g" }
+        ],
+        "steps": [
+            "Pica la cebolla y los champiñones.",
+            "Sofríe la cebolla y añade los champiñones.",
+            "Incorpora el arroz y remueve durante un minuto.",
+            "Añade el caldo caliente poco a poco sin dejar de remover.",
+            "Cuando el arroz esté cremoso, incorpora mantequilla y parmesano."
+        ]
+    },
+    {
+        "id": 11,
+        "name": "Tarta de queso",
+        "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800",
+        "category": "Postres",
+        "time": 60,
+        "difficulty": "Media",
+        "servings": 6,
+        "ingredients": [
+            { "name": "Queso crema", "quantity": 500, "unit": "g" },
+            { "name": "Nata para montar", "quantity": 200, "unit": "ml" },
+            { "name": "Azúcar", "quantity": 150, "unit": "g" },
+            { "name": "Huevos", "quantity": 3, "unit": "ud" },
+            { "name": "Galletas", "quantity": 150, "unit": "g" },
+            { "name": "Mantequilla", "quantity": 70, "unit": "g" }
+        ],
+        "steps": [
+            "Tritura las galletas y mézclalas con la mantequilla derretida.",
+            "Coloca la mezcla en la base de un molde.",
+            "Bate el queso crema, la nata, el azúcar y los huevos.",
+            "Vierte la mezcla sobre la base de galletas.",
+            "Hornea a 180 °C durante 40-45 minutos y deja enfriar."
+        ]
+    },
+    {
+        "id": 12,
+        "name": "Brownie de chocolate",
+        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800",
+        "category": "Postres",
+        "time": 40,
+        "difficulty": "Fácil",
+        "servings": 6,
+        "ingredients": [
+            { "name": "Chocolate negro", "quantity": 200, "unit": "g" },
+            { "name": "Mantequilla", "quantity": 120, "unit": "g" },
+            { "name": "Azúcar", "quantity": 150, "unit": "g" },
+            { "name": "Huevos", "quantity": 3, "unit": "ud" },
+            { "name": "Harina", "quantity": 100, "unit": "g" },
+            { "name": "Nueces", "quantity": 80, "unit": "g" }
+        ],
+        "steps": [
+            "Derrite el chocolate junto con la mantequilla.",
+            "Bate los huevos con el azúcar.",
+            "Incorpora el chocolate derretido.",
+            "Añade la harina y las nueces troceadas.",
+            "Hornea a 180 °C durante 25-30 minutos."
+        ]
+    }
+]
