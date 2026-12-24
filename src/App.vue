@@ -5,12 +5,14 @@ import RecipeGrid from './components/RecipeGrid.vue'
 import SearchBar from './components/SearchBar.vue'
 import CategoryFilter from './components/CategoryFilter.vue'
 import DifficultyFilter from './components/DifficultyFilter.vue'
+import RecipeModal from './components/RecipeModal.vue'
 
 import recipes from './data/recipes.json'
 const searchQuery = ref("")
 const selectedCategory = ref("Todas")
 const selectedDifficulty = ref("Todas")
 const showFavorites = ref(false)
+const selectedRecipe = ref(null)
 
 function loadFavorites() {
   try {
@@ -41,7 +43,8 @@ const filteredRecipes = computed(() => {
   })
 })
 
-function selectRecipe(recipe) { console.log("Receta seleccionada:", recipe.name) }
+function selectRecipe(recipe) { selectedRecipe.value = recipe }
+function closeRecipeModal() { selectedRecipe.value = null }
 
 </script>
 
@@ -77,6 +80,7 @@ function selectRecipe(recipe) { console.log("Receta seleccionada:", recipe.name)
         </div>
       </section>
       <RecipeGrid :recipes="filteredRecipes" :is-favorite="isFavorite" @select="selectRecipe" @toggle-favorite="toggleFavorite" />
+      <RecipeModal :show="selectedRecipe !== null" :recipe="selectedRecipe" @close="closeRecipeModal" />
     </main>
   </div>
 </template>
